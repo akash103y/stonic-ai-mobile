@@ -1,4 +1,4 @@
-name: Build Stonic AI v7.0 Omni APK
+name: Build Stonic AI v9.0 Genesis APK
 
 on:
   push:
@@ -22,17 +22,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Unzip Stonic AI v7.0 Omni Source
+      - name: Unzip Stonic AI v9.0 Genesis Source
         run: |
           rm -rf build_src
-          unzip -o StonicAI_Mobile_v7_0_OmniEdition.zip -d build_src
+          unzip -o StonicAI_Mobile_v9_0_GenesisEdition.zip -d build_src
 
       - name: Build Debug APK
         working-directory: build_src
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload Stonic AI v7.0 Omni APK
+      - name: Upload Stonic AI v9.0 Genesis APK
         uses: actions/upload-artifact@v4
         with:
-          name: StonicAI-v7-Omni-APK
+          name: StonicAI-v9-Genesis-APK
           path: build_src/app/build/outputs/apk/debug/app-debug.apk
